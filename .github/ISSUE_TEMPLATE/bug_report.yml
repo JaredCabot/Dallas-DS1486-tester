@@ -1,0 +1,89 @@
+name: Bug report
+description: Something does not work as the README describes
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The more of this you can fill in, the faster the problem can be found.
+
+        **The Serial Monitor output answers most of the questions here.** Set the Serial Monitor to 9600 baud, press Reset on the Arduino, and copy everything it prints.
+  - type: input
+    id: version
+    attributes:
+      label: Sketch version
+      description: From the .ino file name.
+      placeholder: "v1.0 20260426"
+    validations:
+      required: true
+  - type: input
+    id: board
+    attributes:
+      label: Arduino board
+      description: The board, and whether it is a genuine board or a clone.
+      placeholder: "Arduino Mega 2560 (genuine)"
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Chip under test
+      options:
+        - "DS1486"
+        - "Something else"
+    validations:
+      required: true
+  - type: input
+    id: marking
+    attributes:
+      label: Chip markings
+      description: Everything printed on the chip, including the date code.
+      placeholder: "DALLAS DS1486-120 9431A4"
+    validations:
+      required: true
+  - type: input
+    id: ide
+    attributes:
+      label: Arduino IDE version
+      placeholder: "Arduino IDE 2.3.2"
+    validations:
+      required: false
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - "Compiling or uploading the sketch"
+        - "Standby (heartbeat LED)"
+        - "TEST - oscillator kickstart"
+        - "TEST - data retention check"
+        - "TEST - RAM integrity stress"
+        - "TEST - time validation"
+        - "TEST - SQW frequency"
+        - "RESET - factory wipe"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include any message the program or the instrument showed, word for word.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Serial Monitor output
+      description: Paste everything from reset to the end of the run.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Photos of the wiring or adapter, and whether a known-good chip passes.
+    validations:
+      required: false

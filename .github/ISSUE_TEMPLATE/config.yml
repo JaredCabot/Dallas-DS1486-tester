@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: README
+    url: https://github.com/JaredCabot/Dallas-DS1486-tester#readme
+    about: Operation, the test sequence and the reset procedure.
